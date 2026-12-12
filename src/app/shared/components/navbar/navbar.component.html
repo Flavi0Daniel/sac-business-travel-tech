@@ -1,0 +1,84 @@
+<a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+  <div class="container-sac !px-0">
+    <nav
+      class="glass nav-shell flex items-center justify-between gap-4 px-4 py-2.5 md:px-6"
+      [class.nav-scrolled]="scrolled"
+      aria-label="Navegação principal"
+    >
+      <a
+        href="#inicio"
+        class="flex items-center gap-3"
+        aria-label="SAC – Business, Travel & Technology, início"
+      >
+        <span class="brand-mark font-display" aria-hidden="true">SAC</span>
+        <span class="hidden text-[0.7rem] font-medium uppercase tracking-[0.16em] text-ink-muted sm:block">
+          Business · Travel · Technology
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <ul class="hidden items-center gap-1 lg:flex">
+          @for (link of links; track link.href) {
+            <li>
+              <a class="nav-link" [href]="link.href">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+
+        <a
+          class="btn btn-gold ml-2 hidden lg:inline-flex"
+          [href]="whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <lucide-icon name="message-circle" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+          WhatsApp
+        </a>
+
+        <div class="lg:hidden">
+          <button
+            type="button"
+            class="menu-btn"
+            [attr.aria-expanded]="menuOpen"
+            aria-controls="menu-movel"
+            [attr.aria-label]="menuOpen ? 'Fechar menu' : 'Abrir menu'"
+            (click)="toggleMenu()"
+          >
+            @if (menuOpen) {
+              <lucide-icon name="x" [size]="22" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+            } @else {
+              <lucide-icon name="menu" [size]="22" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+            }
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    @if (menuOpen) {
+      <div id="menu-movel" class="glass mt-2 p-3 lg:hidden">
+        <ul class="flex flex-col">
+          @for (link of links; track link.href) {
+            <li>
+              <a class="mobile-link" [href]="link.href" (click)="closeMenu()">
+                {{ link.label }}
+                <lucide-icon name="arrow-right" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+              </a>
+            </li>
+          }
+        </ul>
+        <a
+          class="btn btn-gold mt-3 w-full"
+          [href]="whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="closeMenu()"
+        >
+          <lucide-icon name="message-circle" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+          Falar no WhatsApp
+        </a>
+      </div>
+    }
+  </div>
+</header>

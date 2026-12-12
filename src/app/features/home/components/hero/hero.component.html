@@ -1,0 +1,98 @@
+<section id="inicio" class="relative overflow-hidden" aria-labelledby="hero-titulo">
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="container-sac relative pb-16 pt-32 md:pb-24 md:pt-44">
+    <div class="grid items-center gap-12 lg:grid-cols-[65fr_35fr] lg:gap-16">
+      <div>
+        <p appReveal class="eyebrow">Business • Travel • Technology</p>
+
+        <h1 id="hero-titulo" appReveal [appRevealDelay]="80" class="mt-6 max-w-3xl">
+          Conectamos pessoas, oportunidades e tecnologia para um futuro
+          <span class="text-gold">sem fronteiras.</span>
+        </h1>
+
+        <p appReveal [appRevealDelay]="160" class="text-muted-sac mt-6 max-w-xl text-lg">
+          Apoio ao agendamento de passaportes e vistos, viagens, consultoria empresarial e
+          soluções de TI, com atendimento directo em Luanda.
+        </p>
+
+        <div appReveal [appRevealDelay]="240" class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-gold" href="#passaportes">
+            <lucide-icon name="calendar-check" [size]="20" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+            Agendar Atendimento
+          </a>
+          <a class="btn btn-ghost" href="#servicos">
+            Explorar Serviços
+            <lucide-icon name="arrow-right" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+          </a>
+        </div>
+
+        <ul
+          class="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-8 lg:grid-cols-4"
+          role="list"
+        >
+          @for (pillar of pillars; track pillar.title; let i = $index) {
+            <li class="flex items-start gap-3" appReveal [appRevealDelay]="300 + i * 90">
+              <lucide-icon
+                [name]="pillar.icon"
+                [size]="22"
+                [strokeWidth]="1.75"
+                class="mt-0.5 shrink-0 text-gold"
+                aria-hidden="true"
+              ></lucide-icon>
+              <span class="font-display text-sm font-semibold leading-snug text-white">{{ pillar.title }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <aside appReveal [appRevealDelay]="200" class="glass p-6 md:p-8" aria-labelledby="painel-titulo">
+        <p class="flex items-center gap-2.5 text-sm font-medium text-white">
+          <span class="status-dot" [class.status-open]="isOpenToday" aria-hidden="true"></span>
+          {{ statusLabel }}
+        </p>
+
+        <h2 id="painel-titulo" class="mt-5 text-2xl">Atendimento em Luanda</h2>
+        <p class="text-muted-sac mt-2 text-sm">
+          Fale directamente com a equipa da SAC pelo WhatsApp oficial.
+        </p>
+
+        <ul class="mt-6 space-y-4 border-t border-white/10 pt-6 text-sm">
+          <li class="flex gap-3">
+            <lucide-icon name="map-pin" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <span>{{ sac.location }}</span>
+          </li>
+          <li class="flex gap-3">
+            <lucide-icon name="clock" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <span>
+              {{ sac.hours.weekdays }}<br />
+              <span class="text-muted-sac">{{ sac.hours.sunday }}</span>
+            </span>
+          </li>
+          <li class="flex gap-3">
+            <lucide-icon name="phone" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <span>
+              <a class="font-medium text-white hover:text-gold" [href]="'tel:+' + sac.whatsapp.e164">{{ sac.whatsapp.display }}</a>
+              <span class="text-muted-sac mt-1 block">
+                Apoio:
+                @for (line of sac.supportLines; track line.tel; let last = $last) {
+                  <a class="hover:text-white" [href]="'tel:' + line.tel">{{ line.display }}</a>@if (!last) {<span> · </span>}
+                }
+              </span>
+            </span>
+          </li>
+        </ul>
+
+        <a
+          class="btn btn-ghost mt-6 w-full"
+          [href]="whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <lucide-icon name="message-circle" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+          Falar com a SAC
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>

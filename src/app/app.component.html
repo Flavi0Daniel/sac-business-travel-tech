@@ -1,15 +1,5 @@
-<main id="inicio" class="container-sac section-pad">
-  <section class="glass max-w-xl p-8 md:p-10" aria-labelledby="titulo-teste">
-    <p class="eyebrow">{{ sac.tagline }}</p>
-    <h1 id="titulo-teste" class="mt-5">{{ sac.shortName }}</h1>
-    <p class="text-muted-sac mt-4">{{ sac.valueProposition }}</p>
+<app-navbar></app-navbar>
 
-    <div class="mt-8 flex flex-wrap gap-3">
-      <button type="button" class="btn btn-gold" (click)="openWhatsapp()">
-        <lucide-icon name="message-circle" [size]="20" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
-        Falar no WhatsApp
-      </button>
-      <a class="btn btn-ghost" href="#servicos">Explorar Serviços</a>
-    </div>
-  </section>
+<main id="conteudo" tabindex="-1">
+  <router-outlet></router-outlet>
 </main>
