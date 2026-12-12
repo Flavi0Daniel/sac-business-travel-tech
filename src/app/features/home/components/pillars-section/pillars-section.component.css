@@ -1,0 +1,31 @@
+.pillar-card {
+  isolation: isolate;
+}
+
+.pillar-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(212, 175, 55, 0.13),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-executive);
+}
+
+@media (hover: hover) {
+  .pillar-card:hover::after {
+    opacity: 1;
+  }
+}
+
+.pillar-featured {
+  background:
+    linear-gradient(160deg, rgba(212, 175, 55, 0.08), transparent 45%),
+    var(--c-glass);
+}

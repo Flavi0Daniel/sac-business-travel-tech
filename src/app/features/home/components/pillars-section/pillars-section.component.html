@@ -1,0 +1,95 @@
+<section id="servicos" class="section-pad" aria-labelledby="servicos-titulo">
+  <div class="container-sac">
+    <div class="max-w-2xl">
+      <p appReveal class="eyebrow">Os 3 pilares da SAC</p>
+      <h2 id="servicos-titulo" appReveal [appRevealDelay]="80" class="mt-5">
+        Três pilares, uma só parceria
+      </h2>
+      <p appReveal [appRevealDelay]="140" class="text-muted-sac mt-5 text-lg">
+        Do passaporte à infraestrutura de TI, a SAC reúne viagens, negócios e tecnologia num único
+        ponto de contacto.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-5 lg:grid-cols-12 lg:gap-6">
+      @for (pillar of cards; track pillar.id; let i = $index) {
+        <div
+          appReveal
+          [appRevealDelay]="i * 120"
+          [ngClass]="pillar.featured ? 'lg:col-span-7 lg:row-span-2' : 'lg:col-span-5'"
+        >
+          <article
+            appSpotlight
+            class="pillar-card glass glass-interactive relative h-full overflow-hidden p-7 md:p-9"
+            [class.pillar-featured]="pillar.featured"
+            [attr.aria-labelledby]="'pilar-' + pillar.id"
+          >
+            @if (pillar.featured) {
+              <svg
+                class="pointer-events-none absolute -right-10 -top-6 h-56 w-72 text-gold opacity-25"
+                viewBox="0 0 288 224"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 200C60 60 170 20 280 40"
+                  stroke="currentColor"
+                  stroke-width="1.25"
+                  stroke-dasharray="4 7"
+                  stroke-linecap="round"
+                />
+                <circle cx="8" cy="200" r="4" fill="currentColor" />
+                <circle cx="280" cy="40" r="4" fill="currentColor" />
+              </svg>
+            }
+
+            <div class="relative z-10 flex h-full flex-col">
+              <div class="flex items-center justify-between">
+                <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold/40 text-gold">
+                  <lucide-icon [name]="pillar.icon" [size]="24" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+                </span>
+                <span class="font-display text-sm font-semibold tracking-[0.2em] text-ink-muted" aria-hidden="true">
+                  0{{ i + 1 }}
+                </span>
+              </div>
+
+              <h3
+                [id]="'pilar-' + pillar.id"
+                class="mt-8"
+                [ngClass]="pillar.featured ? 'text-4xl md:text-5xl' : 'text-3xl'"
+              >
+                {{ pillar.title }}
+              </h3>
+              <p class="text-muted-sac mt-3 max-w-md">{{ pillar.summary }}</p>
+
+              <ul
+                class="mt-8"
+                [ngClass]="pillar.featured ? 'grid gap-x-8 gap-y-4 md:grid-cols-2' : 'space-y-3.5'"
+                role="list"
+              >
+                @for (item of pillar.items; track item) {
+                  <li class="flex items-start gap-3 text-[0.95rem] leading-snug">
+                    <lucide-icon name="check" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+                    <span>{{ item }}</span>
+                  </li>
+                }
+              </ul>
+
+              <div class="mt-auto pt-9">
+                <a
+                  class="inline-flex min-h-[44px] items-center gap-2 font-display font-semibold text-gold transition-colors hover:text-gold-soft"
+                  [href]="pillar.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pedir informações sobre {{ pillar.title }}
+                  <lucide-icon name="arrow-up-right" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>

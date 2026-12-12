@@ -4,10 +4,11 @@ import { LucideAngularModule } from 'lucide-angular';
 
 import { NavbarComponent } from './components/navbar/navbar.component';
 import { RevealDirective } from './directives/reveal.directive';
+import { SpotlightDirective } from './directives/spotlight.directive';
 
 @NgModule({
-  declarations: [NavbarComponent, RevealDirective],
+  declarations: [NavbarComponent, RevealDirective, SpotlightDirective],
   imports: [CommonModule, LucideAngularModule],
-  exports: [CommonModule, LucideAngularModule, NavbarComponent, RevealDirective],
+  exports: [CommonModule, LucideAngularModule, NavbarComponent, RevealDirective, SpotlightDirective],
 })
 export class SharedModule {}
