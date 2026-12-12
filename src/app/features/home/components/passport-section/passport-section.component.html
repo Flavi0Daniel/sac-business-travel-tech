@@ -1,0 +1,142 @@
+<section id="passaportes" class="section-pad" aria-labelledby="passaportes-titulo">
+  <div class="container-sac">
+    <div class="grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div>
+        <p appReveal class="eyebrow">Passaportes e vistos</p>
+
+        <h2 id="passaportes-titulo" appReveal [appRevealDelay]="80" class="mt-5 max-w-xl">
+          Apoio ao agendamento de passaporte e vistos
+        </h2>
+
+        <p appReveal [appRevealDelay]="140" class="text-muted-sac mt-5 max-w-xl text-lg">
+          Acompanhamos o seu pedido desde o primeiro contacto, com orientação clara em cada etapa
+          do processo.
+        </p>
+
+        <ul class="mt-12 grid gap-x-10 gap-y-7 sm:grid-cols-2" role="list">
+          @for (service of services; track service.title; let i = $index) {
+            <li appReveal [appRevealDelay]="i * 70" class="border-t border-white/10 pt-5">
+              <div class="flex items-start gap-4">
+                <span class="glass-soft flex h-11 w-11 shrink-0 items-center justify-center text-gold">
+                  <lucide-icon [name]="service.icon" [size]="20" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+                </span>
+                <div>
+                  <h3 class="text-base">{{ service.title }}</h3>
+                  <p class="text-muted-sac mt-1.5 text-sm">{{ service.description }}</p>
+                </div>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div appReveal [appRevealDelay]="150">
+        <form
+          class="glass p-6 md:p-8 lg:sticky lg:top-28"
+          [formGroup]="form"
+          (ngSubmit)="submit()"
+          novalidate
+          aria-labelledby="form-titulo"
+        >
+          <h3 id="form-titulo" class="text-2xl">Peça o seu atendimento</h3>
+          <p class="text-muted-sac mt-2 text-sm">
+            Preencha os dados e abrimos o WhatsApp da SAC com a mensagem já pronta.
+          </p>
+
+          <div class="mt-7 space-y-5">
+            <div class="field">
+              <label class="field-label" for="pp-nome">Nome completo</label>
+              <input
+                id="pp-nome"
+                class="field-input"
+                type="text"
+                formControlName="fullName"
+                autocomplete="name"
+                maxlength="80"
+                required
+                placeholder="Ex.: Maria da Silva"
+                [attr.aria-invalid]="showError('fullName')"
+                [attr.aria-describedby]="showError('fullName') ? 'pp-nome-erro' : null"
+              />
+              @if (showError('fullName')) {
+                <p id="pp-nome-erro" class="field-error">Indique o seu nome completo, só com letras.</p>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pp-telefone">Telefone</label>
+              <input
+                id="pp-telefone"
+                class="field-input"
+                type="tel"
+                inputmode="tel"
+                formControlName="phone"
+                autocomplete="tel"
+                maxlength="20"
+                required
+                placeholder="Ex.: 923 456 789"
+                [attr.aria-invalid]="showError('phone')"
+                [attr.aria-describedby]="showError('phone') ? 'pp-telefone-erro' : null"
+              />
+              @if (showError('phone')) {
+                <p id="pp-telefone-erro" class="field-error">
+                  Indique um número angolano válido, com 9 dígitos.
+                </p>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pp-assunto">Assunto</label>
+              <select
+                id="pp-assunto"
+                class="field-input"
+                formControlName="service"
+                required
+                [attr.aria-invalid]="showError('service')"
+                [attr.aria-describedby]="showError('service') ? 'pp-assunto-erro' : null"
+              >
+                <option value="" disabled class="bg-night text-white">Seleccione o assunto</option>
+                @for (option of options; track option) {
+                  <option [value]="option" class="bg-night text-white">{{ option }}</option>
+                }
+              </select>
+              @if (showError('service')) {
+                <p id="pp-assunto-erro" class="field-error">Seleccione o assunto do atendimento.</p>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="pp-notas">Observações (opcional)</label>
+              <textarea
+                id="pp-notas"
+                class="field-input"
+                rows="3"
+                maxlength="300"
+                formControlName="notes"
+                placeholder="Alguma informação que queira partilhar"
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold mt-7 w-full" [disabled]="sending">
+            <lucide-icon name="send" [size]="18" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+            {{ sending ? 'A abrir o WhatsApp…' : 'Enviar pelo WhatsApp' }}
+          </button>
+
+          <p class="text-sm" role="status" aria-live="polite">
+            @if (sent) {
+              <span class="mt-4 flex items-start gap-2 text-white">
+                <lucide-icon name="check" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+                Mensagem preparada. Confirme o envio na janela do WhatsApp.
+              </span>
+            }
+          </p>
+
+          <p class="text-muted-sac mt-4 text-xs">
+            Os dados servem apenas para montar a mensagem no WhatsApp e não ficam guardados neste site.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
