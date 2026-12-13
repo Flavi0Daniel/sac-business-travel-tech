@@ -2,18 +2,21 @@
   background: rgba(4, 10, 22, 0.55);
 }
 
-.brand-mark {
+.logo-plate {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 0.8rem;
+  background: #f4f6fb;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+}
+
+.logo-img {
+  display: block;
   height: 40px;
-  padding: 0 0.8rem;
-  border-radius: 0.7rem;
-  border: 1px solid rgba(212, 175, 55, 0.6);
-  color: var(--c-accent);
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  width: auto;
 }
 
 .footer-title {
