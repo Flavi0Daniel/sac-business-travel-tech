@@ -1,0 +1,70 @@
+<section id="sobre" class="section-pad" aria-labelledby="sobre-titulo">
+  <div class="container-sac">
+    <div class="grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+      <div>
+        <p appReveal class="eyebrow">Porquê a SAC</p>
+        <h2 id="sobre-titulo" appReveal [appRevealDelay]="80" class="mt-5 max-w-xl">
+          Uma equipa que acompanha cada etapa
+        </h2>
+        <p appReveal [appRevealDelay]="140" class="text-muted-sac mt-5 max-w-xl text-lg">
+          Soluções integradas e atendimento personalizado, para viajantes, empresas e organizações.
+        </p>
+
+        <ol class="mt-12 divide-y divide-white/10 border-y border-white/10" role="list">
+          @for (item of differentials; track item.title; let i = $index) {
+            <li appReveal [appRevealDelay]="i * 90">
+              <div class="group flex items-center gap-5 py-6 md:gap-8 md:py-7">
+                <span
+                  class="w-12 shrink-0 font-display text-3xl font-semibold tabular-nums text-ink-muted transition-colors duration-500 group-hover:text-gold md:w-16 md:text-4xl"
+                  aria-hidden="true"
+                >
+                  0{{ i + 1 }}
+                </span>
+                <h3 class="flex-1 text-lg md:text-xl">{{ item.title }}</h3>
+                <lucide-icon
+                  [name]="item.icon"
+                  [size]="24"
+                  [strokeWidth]="1.75"
+                  class="shrink-0 text-ink-muted transition-colors duration-500 group-hover:text-gold"
+                  aria-hidden="true"
+                ></lucide-icon>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div appReveal [appRevealDelay]="150">
+        <aside class="glass p-7 md:p-9 lg:sticky lg:top-28" aria-labelledby="publicos-titulo">
+          <p class="eyebrow">Públicos atendidos</p>
+          <h3 id="publicos-titulo" class="mt-5 text-2xl">Quem atendemos</h3>
+
+          <ul class="mt-8 space-y-5" role="list">
+            @for (audience of audiences; track audience.title) {
+              <li class="flex items-center gap-4">
+                <span class="glass-soft flex h-11 w-11 shrink-0 items-center justify-center text-gold">
+                  <lucide-icon [name]="audience.icon" [size]="20" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+                </span>
+                <span class="font-display font-semibold leading-snug text-white">{{ audience.title }}</span>
+              </li>
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+
+    <figure appReveal class="glass mt-20 p-8 md:mt-28 md:p-14">
+      <lucide-icon name="quote" [size]="36" [strokeWidth]="1.5" class="text-gold" aria-hidden="true"></lucide-icon>
+
+      <blockquote class="mt-6">
+        <p class="max-w-4xl font-display text-2xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
+          @for (word of missionWords; track $index) {
+            <span class="mission-word">{{ word }}</span>
+          }
+        </p>
+      </blockquote>
+
+      <figcaption class="eyebrow mt-8">Missão institucional da SAC</figcaption>
+    </figure>
+  </div>
+</section>

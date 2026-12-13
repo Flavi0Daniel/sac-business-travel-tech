@@ -7,10 +7,11 @@ import { HomeComponent } from './home.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { PassportSectionComponent } from './components/passport-section/passport-section.component';
 import { PillarsSectionComponent } from './components/pillars-section/pillars-section.component';
+import { TrustSectionComponent } from './components/trust-section/trust-section.component';
 
 
 @NgModule({
-  declarations: [HomeComponent, HeroComponent, PassportSectionComponent, PillarsSectionComponent],
+  declarations: [HomeComponent, HeroComponent, PassportSectionComponent, PillarsSectionComponent, TrustSectionComponent],
   imports: [SharedModule, ReactiveFormsModule, HomeRoutingModule],
 })
 export class HomeModule {}
