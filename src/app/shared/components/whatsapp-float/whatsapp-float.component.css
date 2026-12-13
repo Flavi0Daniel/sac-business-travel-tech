@@ -1,0 +1,58 @@
+.wa-float {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  min-width: 56px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s var(--ease-executive),
+    transform 0.5s var(--ease-executive),
+    background-color 0.4s var(--ease-executive),
+    visibility 0s linear 0.5s;
+}
+
+.wa-float.wa-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-executive),
+    transform 0.5s var(--ease-executive),
+    background-color 0.4s var(--ease-executive),
+    visibility 0s;
+}
+
+.wa-float.wa-visible:hover {
+  background: #e4c766;
+  transform: translateY(-2px);
+}
+
+.wa-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition:
+    max-width 0.5s var(--ease-executive),
+    margin 0.5s var(--ease-executive);
+}
+
+.wa-float:hover .wa-label,
+.wa-float:focus-visible .wa-label {
+  max-width: 110px;
+  margin-left: 0.6rem;
+}

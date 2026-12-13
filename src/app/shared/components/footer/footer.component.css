@@ -1,0 +1,38 @@
+.site-footer {
+  background: rgba(4, 10, 22, 0.55);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 0.8rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: var(--c-accent);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.footer-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.95rem;
+  color: var(--c-text);
+  transition: color 0.3s var(--ease-executive);
+}
+.footer-link:hover {
+  color: var(--c-accent);
+}

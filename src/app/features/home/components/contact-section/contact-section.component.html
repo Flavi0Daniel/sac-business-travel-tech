@@ -1,0 +1,83 @@
+<section id="contactos" class="section-pad" aria-labelledby="contactos-titulo">
+  <div class="container-sac">
+    <div class="grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+      <div>
+        <p appReveal class="eyebrow">Contactos</p>
+        <h2 id="contactos-titulo" appReveal [appRevealDelay]="80" class="mt-5 max-w-xl">
+          Fale com a SAC
+        </h2>
+        <p appReveal [appRevealDelay]="140" class="text-muted-sac mt-5 max-w-xl text-lg">
+          Atendimento directo pelo WhatsApp oficial. Atendemos de segunda-feira a sábado, em Luanda.
+        </p>
+
+        <div appReveal [appRevealDelay]="200" class="mt-10">
+          <a
+            class="block font-display text-4xl font-bold tracking-tight text-white transition-colors duration-500 hover:text-gold md:text-6xl"
+            [href]="'tel:+' + sac.whatsapp.e164"
+          >
+            {{ sac.whatsapp.display }}
+          </a>
+          <p class="text-muted-sac mt-2 text-sm">Linha oficial e WhatsApp</p>
+
+          <a class="btn btn-gold mt-8" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            <lucide-icon name="message-circle" [size]="20" [strokeWidth]="1.75" aria-hidden="true"></lucide-icon>
+            Abrir conversa no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div appReveal [appRevealDelay]="150">
+        <dl class="glass divide-y divide-white/10 p-2 md:p-3">
+          <div class="flex items-start gap-4 p-5">
+            <lucide-icon name="phone" [size]="20" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">Linhas de apoio</dt>
+              <dd class="mt-1.5 space-y-1">
+                @for (line of sac.supportLines; track line.tel) {
+                  <a class="block font-medium text-white transition-colors hover:text-gold" [href]="'tel:' + line.tel">{{ line.display }}</a>
+                }
+              </dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5">
+            <lucide-icon name="mail" [size]="20" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <div class="min-w-0">
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">E-mail</dt>
+              <dd class="mt-1.5">
+                <a class="break-all font-medium text-white transition-colors hover:text-gold" [href]="'mailto:' + sac.email">{{ sac.email }}</a>
+              </dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5">
+            <lucide-icon name="map-pin" [size]="20" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">Localização</dt>
+              <dd class="mt-1.5 font-medium text-white">{{ sac.location }}</dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5">
+            <lucide-icon name="clock" [size]="20" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">Horário de atendimento</dt>
+              <dd class="mt-1.5 font-medium text-white">
+                {{ sac.hours.weekdays }}
+                <span class="text-muted-sac block text-sm font-normal">{{ sac.hours.sunday }}</span>
+              </dd>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-5">
+            <lucide-icon name="globe" [size]="20" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">Redes sociais</dt>
+              <dd class="mt-1.5 font-medium text-white">{{ sac.social }}</dd>
+            </div>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

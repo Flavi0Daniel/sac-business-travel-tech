@@ -11,14 +11,10 @@ import { WhatsappService } from '../../../core/services/whatsapp.service';
 export class NavbarComponent {
   readonly sac = SAC;
   readonly links = NAV_LINKS;
-  readonly whatsappHref: string;
 
   menuOpen = false;
   scrolled = false;
 
-  constructor(whatsapp: WhatsappService) {
-    this.whatsappHref = whatsapp.buildLink('Olá, SAC! Gostaria de agendar atendimento.');
-  }
 
   @HostListener('window:scroll')
   onScroll(): void {

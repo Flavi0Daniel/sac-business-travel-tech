@@ -1,0 +1,59 @@
+<footer class="site-footer border-t border-white/10" aria-label="Rodapé">
+  <div class="container-sac pb-28 pt-14 md:pb-16 md:pt-16">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.2fr]">
+      <div>
+        <a href="#inicio" class="inline-flex" aria-label="SAC, voltar ao início">
+          <span class="brand-mark font-display" aria-hidden="true">SAC</span>
+        </a>
+        <p class="mt-5 max-w-xs font-display text-lg font-semibold text-white">{{ sac.tagline }}</p>
+        <p class="text-muted-sac mt-3 max-w-xs text-sm">{{ sac.valueProposition }}</p>
+      </div>
+
+      <nav aria-label="Navegação do rodapé">
+        <p class="footer-title">Navegação</p>
+        <ul class="mt-4" role="list">
+          @for (link of links; track link.href) {
+            <li><a class="footer-link" [href]="link.href">{{ link.label }}</a></li>
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer-title">Serviços</p>
+        <ul class="mt-4" role="list">
+          @for (pillar of pillars; track pillar.id) {
+            <li><a class="footer-link" href="#servicos">{{ pillar.title }}</a></li>
+          }
+          <li><a class="footer-link" href="#passaportes">Passaportes e vistos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-title">Contactos</p>
+        <ul class="mt-4 space-y-3 text-sm" role="list">
+          <li class="flex items-start gap-3">
+            <lucide-icon name="message-circle" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <a class="font-medium text-white hover:text-gold" [href]="'tel:+' + sac.whatsapp.e164">{{ sac.whatsapp.display }}</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <lucide-icon name="mail" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <a class="break-all text-ink-muted hover:text-white" [href]="'mailto:' + sac.email">{{ sac.email }}</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <lucide-icon name="map-pin" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <span class="text-ink-muted">{{ sac.location }}</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <lucide-icon name="clock" [size]="18" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
+            <span class="text-ink-muted">{{ sac.hours.weekdays }}<br />{{ sac.hours.sunday }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-sm text-ink-muted md:flex-row md:items-center md:justify-between">
+      <p>© {{ year }} {{ sac.name }}. Todos os direitos reservados.</p>
+      <p>{{ sac.social }}</p>
+    </div>
+  </div>
+</footer>
