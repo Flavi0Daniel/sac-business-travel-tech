@@ -31,16 +31,17 @@ export const SAC = {
     weekdays: 'Segunda-feira a sábado',
     sunday: 'Domingo: Encerrado',
   },
-  email: 'saccomercial.agencia@gmail.com',
+  email: 'johnmanuelsapalo17@gmail.com',
   whatsapp: {
-    display: '+244 958 957 500',
-    e164: '244958957500',
+    display: '+244 958 927 500',
+    e164: '244958927500',
   },
-  supportLines: [
-    { display: '+244 937 361 627', tel: '+244937361627' },
-    { display: '+244 940 805 862', tel: '+244940805862' },
-  ],
+  supportLines: [{ display: '+244 937 361 627', tel: '+244937361627' }],
   social: 'SAC Business, Travel & Technology',
+  facebook: {
+    label: 'Facebook',
+    url: 'https://web.facebook.com/profile.php?id=61577305036212',
+  },
 } as const;
 
 /** Número angolano de 9 dígitos, começado por 9 (usar em Validators.pattern). */

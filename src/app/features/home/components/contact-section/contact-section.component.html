@@ -73,7 +73,16 @@
             <lucide-icon name="globe" [size]="20" [strokeWidth]="1.75" class="mt-0.5 shrink-0 text-gold" aria-hidden="true"></lucide-icon>
             <div>
               <dt class="text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">Redes sociais</dt>
-              <dd class="mt-1.5 font-medium text-white">{{ sac.social }}</dd>
+              <dd class="mt-1.5">
+                <a
+                  class="font-medium text-white transition-colors hover:text-gold"
+                  [href]="sac.facebook.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Facebook · {{ sac.social }}
+                </a>
+              </dd>
             </div>
           </div>
         </dl>
